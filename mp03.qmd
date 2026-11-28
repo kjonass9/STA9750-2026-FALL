@@ -12,7 +12,6 @@ format:
     number-sections: true
     code-fold: true
     code-tools: true
-    theme: cosmo
     fig-align: center
     fig-width: 10
     fig-height: 6
