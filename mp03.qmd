@@ -1,6 +1,5 @@
-**Mini-Project 03**
 ---
-title: "Where My People At?"
+title: "Mini Project 03: Where My People At?"
 subtitle: "An Atlas of American Communities"
 author: "Kimberly Jonas"
 format:
@@ -9,7 +8,7 @@ format:
     toc-location: left
     toc-title: "Project Contents"
     toc-depth: 3
-    number-sections: true
+    number-sections: false
     code-fold: true
     code-tools: true
     fig-align: center
@@ -33,7 +32,7 @@ This project and analysis aims to answer the questions of the largest concentrat
 
 This project combines the American Community Survey (ACS), NYC Neighborhood Tabulation Areas (NTAs) and NYC PLUTO as data sources.
 
-# 1. Data Acquisition and Preparation
+# Data Acquisition and Preparation
 
 ```{r}
 
@@ -89,6 +88,7 @@ if (file.exists(cbsa_file)) {
 cbsa_data |>
   select(NAME, Burmese, Burmese_MOE, Population, Burmese_Share) |>
   arrange(desc(Burmese_Share)) |>
+  slice_head(n = 20) |>
   gt() |>
   tab_header(
     title = "Burmese American Population by Metropolitan Area",
@@ -141,7 +141,7 @@ ggplot(
 This task examined the geographic distribution of Burmese Americans across metropolitan and micropolitan statistical areas in the United States using 2024 American Community Survey (ACS) five-year estimates. The five metropolitan areas with the highest Burmese population shares, excluding the New York metropolitan area, are Huron, Austin, Marshalltown, Vernon and Albert Lea. The results help distinguish between areas with the largest Burmese populations and those where Burmese Americans represent a particularly significant proportion of residents.
 
 ## Task 2: NYC Tract Population Breakdown
-Goal: Download population and Burmese population estimates for all NYC census tracts, including their geographic boundaries.
+The goal here is to download population and Burmese population estimates for all NYC census tracts, including their geographic boundaries.
 
 NYC consists of five counties:
   
@@ -198,7 +198,6 @@ ggplot(nyc_tracts) +
 Here, I've established the geographic distribution of Burmese Americans across New York City's five boroughs using census tract-level population estimates. The resulting map above shows that that Burmese Americans are not distributed evenly throughout New York City. Instead, their residential patterns vary geographically, with certain census tracts showing greater concentrations than others, especially within Queens and somewhat in Staten Island.
 
 ## Task 3: NYC Neighborhood Tabulation Areas
-Goal: Download NYC's 2020 Neighborhood Tabulation Areas shapefile using download.file(), unzip(), and st_read().
 
 ```{r}
 load_nyc_nta <- function() {
@@ -243,7 +242,7 @@ plot(nyc_nta["nta_name"])
 ```
 
 ## Task 4: Aggregate Census Tracts to NTAs
-Goal: Assign each census tract to its NTA using spatial intersection, then aggregate Burmese and total population.
+Here, the goal will be to assign each census tract to its NTA using spatial intersection, then aggregate Burmese and total population.
 
 ```{r}
 nyc_nta <- nyc_nta |>
@@ -295,7 +294,7 @@ ggplot(nyc_nta_population) +
 Burmese and total population estimates were aggregated to produce neighborhood-level population counts and Burmese population shares. The results show the neighborhoods with the largest Burmese populations, where Elmhurst is the leading neighborhood, followed by Astoria and Bellerose. The above map is a spatial overview of Burmese American settlement patterns throughout New York City and highlights areas where the community is more concentrated. 
 
 ## Task 5: Download NYC PLUTO Data
-Goal: Download the complete PLUTO dataset through NYC OpenData, using pagination and local caching.
+Using pagination and caching locally, I'll download the complete PLUTO dataset through NYC OpenData.
 ```{r}
 
 pluto_url <- Sys.getenv(
@@ -364,9 +363,9 @@ pluto_clean <- pluto |>
     numfloors = replace_na(numfloors, 0))
 ```
 
-Because of the dataset's large size, I used the download process  to retrieve records in manageable batches and placed local caching to avoid repeatedly downloading the entire dataset. The data was also cleaned by turning relevant housing and building variables into numeric formats and replacing missing values with zero.
+Because of the dataset's large size, I used the download process to retrieve records in manageable batches and placed local caching to avoid repeatedly downloading the entire dataset. The data was also cleaned by turning relevant housing and building variables into numeric formats and replacing missing values with zero.
 
-# 2. Task 6: Exploratory Data Analysis
+# Exploratory Data Analysis
 
 ## Question 1: Which NYC census tract has the most office floor area?
 ```{r}
@@ -478,7 +477,6 @@ tract_density |>
 Two indicators were calculated: population per square foot of residential floor area and population per residential unit. These measurements provide different perspectives on residential intensity and housing occupancy.
 
 ## Question 4: What five metro areas have the highest Burmese population shares?
-Use the top_metros object from Task 1:
 ```{r}
 top_metros
 
@@ -508,7 +506,6 @@ This bar chart compares the five metropolitan areas with the highest proportions
 
 
 ## Question 5: Describe Burmese population distribution in a large non-NYC city.
-Select the leading metro:
 ```{r}
 selected_metro <- top_metros |>
   slice_max(Burmese, n = 1)
@@ -676,7 +673,6 @@ ggplot(nyc_density_map) +
 The resulting map of population density within New York City shows the spatial variation in population density throughout the five boroughs. Population density is meant to be the number of residents per square mile, within each NTA.
 
 ## Question 10: How many New Yorkers live in primarily commercial areas?
-Define primarily commercial as tracts where office floor area accounts for at least 50% of combined office and residential floor area.
 ```{r}
 
 tract_landuse <- pluto_clean |>
@@ -714,9 +710,9 @@ commercial_population |>
     subtitle = "NYC Census Tracts, 2024 ACS") |>
   fmt_number(columns = Commercial_Population, decimals = 0)
 ```
-In determining what worked as commercial space, the tracts within NYC where office floor area accounted for at least half of the office and residential floor area was my rule. This finding highlighted that around 162, 017 New Yorkers lived in primarily commercial areas.
+In determining what worked as commercial space, the tracts within NYC where office floor area accounted for at least half of the office and residential floor area. Primarily commercial areas would be defined as tracts where office floor area accounts for at least 50% of combined office and residential floor area. This finding highlighted that around 162, 017 New Yorkers lived in primarily commercial areas.
 
-# 3. Atlas of American Communities
+# Atlas of American Communities
 
 ## Where Burmese Americans Live
 I've always been interested in Myanmar, and as my best friend is Burmese, I chose the population of Burmese Americans to focus on. As a demographic group, their migration to the United States has been shaped by political instability, ethnic conflict, and religious persecution. Although Burmese migration to the United States began before the twenty-first century, the population expanded considerably during the late 2000s as refugees fleeing military violence and displacement were resettled throughout the country.
@@ -728,7 +724,7 @@ NYC has a large immigrant population that is diverse in nature, and it also offe
 
 Using the 2024 ACS five-year estimates, census tract population data were aggregated into NYC Neighborhood Tabulation Areas to identify where Burmese Americans are concentrated. The analysis distinguishes between neighborhoods with the largest Burmese populations and neighborhoods where Burmese Americans represent the highest proportion of residents. A neighborhood with a large overall population may contain more Burmese residents in absolute numbers, while a smaller neighborhood may have a higher Burmese population share.
 
-The analysis identifies ```{r} nyc_nta_population |> st_drop_geometry() |> filter(!is.na(Burmese)) |> slice_max(Burmese, n = 1, with_ties = FALSE) |> pull(nta_name)``` as the neighborhood with the largest estimated Burmese population, with approximately ```{r} nyc_nta_population |> st_drop_geometry() |> summarise(x = max(Burmese, na.rm = TRUE)) |> pull(x) |> scales::comma()``` Burmese residents. In comparison, the neighborhood with the highest Burmese population share is ```{r} nyc_nta_population |> st_drop_geometry() |> filter(Population > 0) |> slice_max(Burmese_Share, n = 1, with_ties = FALSE) |> pull(nta_name)```, where Burmese Americans account for approximately ```{r} nyc_nta_population |> st_drop_geometry() |> filter(Population > 0) |> summarise(x = max(Burmese_Share, na.rm = TRUE)) |> pull(x) |> scales::percent(accuracy = 0.01)``` of the neighborhood population.
+The analysis identifies `r nyc_nta_population |> st_drop_geometry() |> filter(!is.na(Burmese)) |> slice_max(Burmese, n = 1, with_ties = FALSE) |> pull(nta_name)` as the neighborhood with the largest estimated Burmese population, with approximately `r nyc_nta_population |> st_drop_geometry() |> summarise(x = max(Burmese, na.rm = TRUE)) |> pull(x) |> scales::comma()` Burmese residents. In comparison, the neighborhood with the highest Burmese population share is `r nyc_nta_population |> st_drop_geometry() |> filter(Population > 0) |> slice_max(Burmese_Share, n = 1, with_ties = FALSE) |> pull(nta_name)`, where Burmese Americans account for approximately `r nyc_nta_population |> st_drop_geometry() |> filter(Population > 0) |> summarise(x = max(Burmese_Share, na.rm = TRUE)) |> pull(x) |> scales::percent(accuracy = 0.01)` of the neighborhood population.
 
 The spatial distribution of Burmese Americans can also be considered alongside the overall population density of NYC neighborhoods. The density analysis calculates the number of residents per square mile, highlighting differences between densely populated residential areas and neighborhoods with more dispersed development. Comparing Burmese population counts with neighborhood density helps distinguish whether larger Burmese communities are located in areas with substantial residential populations or in neighborhoods with particularly high concentrations of Burmese residents.
 
@@ -760,16 +756,19 @@ The map shows how Burmese American residents are distributed across New York Cit
 ### Part II: Burmese Americans Across the United States
 Although NYC is an important destination for Burmese Americans, the community extends well beyond the Northeast. Refugee resettlement programs helped establish Burmese communities in several metropolitan areas, including locations in Minnesota, California, and other parts of the country.
 
-The metropolitan analysis uses the 2024 ACS five-year estimates to compare Burmese population shares across metropolitan and micropolitan statistical areas. Excluding the New York metropolitan area, the five leading metropolitan areas are identified by the proportion of their total populations that identify as Burmese. The five metropolitan areas with the highest Burmese population shares are shown in the exploratory analysis. The combined population of these five metropolitan areas is approximately ```{r} scales::comma(metro_total), representing r scales::percent(metro_percentage, accuracy = 0.01)``` of the estimated Burmese American population nationwide.
+The metropolitan analysis uses the 2024 ACS five-year estimates to compare Burmese population shares across metropolitan and micropolitan statistical areas. Excluding the New York metropolitan area, the five leading metropolitan areas are identified by the proportion of their total populations that identify as Burmese. The five metropolitan areas with the highest Burmese population shares are shown in the exploratory analysis. The combined population of these five metropolitan areas is approximately `r scales::comma(metro_total)`, representing r scales::percent(metro_percentage, accuracy = 0.01)` of the estimated Burmese American population nationwide.
 
-New York State accounts for approximately ```{r} scales::comma(ny_total)``` Burmese residents, or```{r} scales::percent(ny_percentage, accuracy = 0.01)``` of the national Burmese population. Comparing New York State with the five leading non-NYC metropolitan areas provides a broader understanding of how Burmese Americans are distributed across the country.
+New York State accounts for approximately `r scales::comma(ny_total)` Burmese residents, or`r scales::percent(ny_percentage, accuracy = 0.01)` of the national Burmese population. Comparing New York State with the five leading non-NYC metropolitan areas provides a broader understanding of how Burmese Americans are distributed across the country.
 
 ```{r}
 #| label: atlas-us-map
 #| fig-cap: "Burmese American population by US state, 2024."
-#| fig-width: 10
-#| fig-height: 8
+#| fig-width: 12
+#| fig-height: 7
+#| out-width: 100%
+#| fig-align: center
 
+# Retrieve state-level ACS data
 us_burmese_map <- get_acs(
   geography = "state",
   variables = c(burmese = burmese_var),
@@ -779,42 +778,54 @@ us_burmese_map <- get_acs(
   geometry = TRUE
 )
 
+# Create map
 ggplot(us_burmese_map) +
   geom_sf(
     aes(fill = burmese),
     color = "white",
-    linewidth = 0.2
+    linewidth = 0.3
   ) +
   scale_fill_viridis_c(
     option = "plasma",
     labels = scales::comma,
-    na.value = "grey90"
+    na.value = "grey90",
+    name = "Burmese Residents"
+  ) +
+  coord_sf(
+    xlim = c(-180, -65),
+    ylim = c(17, 72),
+    expand = FALSE
   ) +
   labs(
     title = "Burmese Americans Across the United States",
     subtitle = "Estimated Burmese population by state",
-    fill = "Burmese Residents",
     caption = "Source: 2024 ACS 5-Year Estimates"
   ) +
   theme_void() +
   theme(
-    plot.title = element_text(face = "bold", size = 20),
-    legend.position = "right"
+    plot.title = element_text(
+      face = "bold",
+      size = 22
+    ),
+    plot.subtitle = element_text(size = 13),
+    plot.caption = element_text(size = 10),
+    legend.position = "right",
+    legend.title = element_text(size = 12),
+    legend.text = element_text(size = 10),
+    plot.margin = margin(10, 10, 10, 10)
   )
 ```
 
 The national map highlights differences in Burmese population counts across states. States with darker shading contain larger estimated Burmese populations, while lighter shading indicates smaller communities. Unlike the metropolitan comparison, which examines population shares, this map emphasizes absolute population counts. 
 
-The geographic distribution of Burmese Americans reflects a combination of historical displacement, refugee resettlement policies, economic opportunities, and community networks. New York City represents one important center of Burmese American settlement, but other metropolitan areas also contain significant communities. The distinction between population counts and population shares reveals that the places with the largest Burmese populations are not necessarily the places where Burmese Americans make up the largest proportion of residents.
+The geographic distribution of Burmese Americans, both within New York and the broader U.S. reflect a combination of historical displacement, refugee resettlement policies, economic opportunities, and community networks. New York City is one important center of Burmese American settlement, but other metropolitan areas also contain significant communities. Within NYC, neighborhood level analysis provides a detailed understanding of Burmese American settlement, and comparing Burmese population concentrations with overall residential density and housing development shows the urban environments in which these communities live. Nationally, state and metropolitan comparisons show the broader geography of Burmese American migration and settlement. The maps and statistical comparisons show that immigrant communities are shaped by more than their initial arrival locations.
 
-Within NYC, neighborhood-level analysis provides a more detailed understanding of Burmese American settlement than citywide statistics alone. Comparing Burmese population concentrations with overall residential density and housing development also provides insight into the urban environments in which these communities live. At the national scale, state and metropolitan comparisons illustrate the broader geography of Burmese American migration and settlement. The maps and statistical comparisons show that immigrant communities are shaped by more than their initial arrival locations. They continue to develop through family connections, employment, housing opportunities, and the growth of cultural and social institutions.
-
-# 4. Conclusion
+# Conclusion
 This project looked at the geographic distribution of Burmese Americans across the United States, with particular attention to New York City and its neighborhoods. By combining American Community Survey estimates, NYC Neighborhood Tabulation Areas, and PLUTO property data, the analysis explored how population concentration relates to metropolitan settlement patterns, residential development, and neighborhood characteristics.
 
-One of the most important national findings is that Burmese Americans are distributed across multiple metropolitan areas rather than being concentrated exclusively in New York. The comparison of metropolitan population shares reveals communities that might otherwise be overlooked when examining only absolute population counts. New York State remains an important geographic center, while other metropolitan areas demonstrate the broader reach of Burmese American settlement.Ultimately, this project demonstrates how demographic and geographic data can help tell the story of immigrant communities in the United States. Burmese Americans' settlement patterns reflect histories of displacement and resettlement, but also the continuing importance of community, opportunity, and belonging in shaping where people make their homes.
+One of the most important national findings is that Burmese Americans are distributed across multiple metropolitan areas rather than being concentrated exclusively in New York, with the highest population being in Minnesota. Evidently, New York is an important geographic center, while other metropolitan areas demonstrate the broader reach of Burmese American settlement. Ultimately, this project highlights how demographic and geographic data can help tell the story of immigrant communities in the United States. 
 
-# 5. AI Usage Statement
+# AI Usage Statement
 
 ::: {.callout-note title="AI Usage Statement" collapse="true"}
 No writing in this project was composed using Generative AI tools. Some AI was used to minimally help with debugging this code.
