@@ -710,7 +710,7 @@ commercial_population |>
     subtitle = "NYC Census Tracts, 2024 ACS") |>
   fmt_number(columns = Commercial_Population, decimals = 0)
 ```
-In determining what worked as commercial space, the tracts within NYC where office floor area accounted for at least half of the office and residential floor area. Primarily commercial areas would be defined as tracts where office floor area accounts for at least 50% of combined office and residential floor area. This finding highlighted that around 162, 017 New Yorkers lived in primarily commercial areas.
+In determining what worked as commercial space, the tracts within NYC where office floor area accounted for at least half of the office and residential floor area. Primarily commercial areas would be defined as tracts where office floor area accounts for at least 50% of combined office and residential floor area. This finding highlighted that around 162, 017 New Yorkers lived in primarily commercial areas. 
 
 # Atlas of American Communities
 
