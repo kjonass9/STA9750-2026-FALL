@@ -1,7 +1,7 @@
 ---
 title: "When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy?"
 subtitle: "Accuracy, calibration, and observation timing across sports"
-author: "Individual research report"
+author: "Kimberly Jonas"
 format:
   html:
     toc: true

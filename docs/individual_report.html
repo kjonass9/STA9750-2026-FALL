@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kimberly Jonas">
+
+<title>When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy? – STA 9750 Submission Material</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-54fb6367b974031de9db0cb0fd9f7961.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">STA 9750 Submission Material</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#research-questions-and-motivation" id="toc-research-questions-and-motivation" class="nav-link active" data-scroll-target="#research-questions-and-motivation"><span class="header-section-number">1</span> Research questions and motivation</a></li>
+  <li><a href="#data-acquisition-provenance-and-unit-of-analysis" id="toc-data-acquisition-provenance-and-unit-of-analysis" class="nav-link" data-scroll-target="#data-acquisition-provenance-and-unit-of-analysis"><span class="header-section-number">2</span> Data acquisition, provenance, and unit of analysis</a>
+  <ul class="collapse">
+  <li><a href="#acquisition-pipeline-and-attribution" id="toc-acquisition-pipeline-and-attribution" class="nav-link" data-scroll-target="#acquisition-pipeline-and-attribution"><span class="header-section-number">2.1</span> Acquisition pipeline and attribution</a></li>
+  </ul></li>
+  <li><a href="#data-quality-and-exploratory-analysis" id="toc-data-quality-and-exploratory-analysis" class="nav-link" data-scroll-target="#data-quality-and-exploratory-analysis"><span class="header-section-number">3</span> Data quality and exploratory analysis</a></li>
+  <li><a href="#analysis-strategy" id="toc-analysis-strategy" class="nav-link" data-scroll-target="#analysis-strategy"><span class="header-section-number">4</span> Analysis strategy</a></li>
+  <li><a href="#results-and-visualization" id="toc-results-and-visualization" class="nav-link" data-scroll-target="#results-and-visualization"><span class="header-section-number">5</span> Results and visualization</a>
+  <ul class="collapse">
+  <li><a href="#matched-market-inference" id="toc-matched-market-inference" class="nav-link" data-scroll-target="#matched-market-inference"><span class="header-section-number">5.1</span> Matched-market inference</a></li>
+  </ul></li>
+  <li><a href="#discussion-answer-to-the-sq-and-implications-for-the-oq" id="toc-discussion-answer-to-the-sq-and-implications-for-the-oq" class="nav-link" data-scroll-target="#discussion-answer-to-the-sq-and-implications-for-the-oq"><span class="header-section-number">6</span> Discussion: answer to the SQ and implications for the OQ</a></li>
+  <li><a href="#limitations-and-next-steps" id="toc-limitations-and-next-steps" class="nav-link" data-scroll-target="#limitations-and-next-steps"><span class="header-section-number">7</span> Limitations and next steps</a></li>
+  <li><a href="#reproducibility-and-attribution" id="toc-reproducibility-and-attribution" class="nav-link" data-scroll-target="#reproducibility-and-attribution"><span class="header-section-number">8</span> Reproducibility and attribution</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy?</h1>
+<p class="subtitle lead">Accuracy, calibration, and observation timing across sports</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kimberly Jonas </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled" title="Scope and reproducibility">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope and reproducibility
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This report reads <code>team_analysis.csv</code> from the same folder as this <code>.qmd</code> file. Its input was assembled by the Group 5 acquisition pipeline authored by Shane Jason Viola, which retrieves Kalshi candlesticks and joins them to the frozen SQ1 event inventory. The report itself uses the exported CSV rather than re-querying the API.</p>
+</div>
+</div>
+<section id="research-questions-and-motivation" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Research questions and motivation</h1>
+<p><strong>Overarching question (OQ).</strong> When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy?</p>
+<p><strong>Specific question (SQ).</strong> How does timing of the prediction affect accuracy? For the events represented in this dataset, how do binary classification accuracy and the Brier score change between four observation windows: 168–72 hours before the event, 72–24 hours before, the final 24 hours, and a during-event proxy?</p>
+<p>These questions are related but not identical. The OQ concerns whether prices are useful probabilistic forecasts. My SQ isolates one dimension of that usefulness: <em>when</em> a quoted price is observed. A 0.5-threshold classification rule is intuitive, but discards information about forecast confidence. The Brier score preserves that information and is therefore the primary probabilistic metric. This is a descriptive, within-sample analysis rather than a causal estimate of what time itself does to forecasting quality. Prices may become more accurate as information arrives, but changes in sample composition, market liquidity, and event timing can also produce apparent differences.</p>
+</section>
+<section id="data-acquisition-provenance-and-unit-of-analysis" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Data acquisition, provenance, and unit of analysis</h1>
+<p>The input is a preassembled event-by-market CSV produced from the Kalshi API and team inventory. Each row is expected to identify a sport, market ticker, event ticker, resolved binary outcome, event start timestamp, and price and candle timestamp for each observation window. The <code>price_*</code> fields are treated as probabilities on the unit interval, not as dollar prices requiring conversion. The event/market definition matters: a YES contract must refer to the same proposition as the recorded outcome. A price of 0.8 paired with an outcome of 1 incurs a Brier loss of 0.04; paired with 0 it incurs 0.64.</p>
+<section id="acquisition-pipeline-and-attribution" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="acquisition-pipeline-and-attribution"><span class="header-section-number">2.1</span> Acquisition pipeline and attribution</h2>
+<p>The shared data acquisition script is titled <strong>STA 9750 | Group 5 “Beat the Odds” | Team price acquisition for SQ1, SQ3, SQ4</strong>, authored by <strong>Shane Jason Viola</strong>. It runs through <code>START_HERE.R</code> from <code>SQ_Team_Project.Rproj</code>. The API base URL is <code>https://external-api.kalshi.com/trade-api/v2</code>; the candlestick routes are <code>/series/{series}/markets/{ticker}/candlesticks</code> and <code>/historical/markets/{ticker}/candlesticks</code>. Requests use <code>httr2</code> with a research user agent, a 45-second timeout, retries, and cached raw JSON responses. The pipeline tries both live and historical routes because settled markets move between tiers. The API accepts 1-, 60-, and 1440-minute candles with at most 5,000 periods per request; long hourly histories are split into smaller requests.</p>
+<p>The frozen <strong>December 10, 2026</strong> SQ1 snapshot contains <strong>11,235 verified events</strong>, of which <strong>10,424 were scored</strong> at the original one-minute observation. SQ1 uses the last valid one-minute traded close ending <strong>60–120 minutes before</strong> the ESPN reference start, including the boundaries. SQ4 obtains the <em>other contract’s own observed price</em> rather than imputing <code>1-p</code>. SQ3 downloads hourly candles for <strong>both contracts</strong> from market open to market close. For each window, it selects the last valid traded close: <strong>168–72h</strong>, <strong>72–24h</strong>, <strong>final 24h</strong>, and a <strong>during-event proxy</strong>. The latter is limited to hours after the ESPN reference start: <strong>NBA 4</strong>, <strong>NFL 5</strong>, <strong>UFC 1</strong>, <strong>Tennis 6</strong>. This proxy is based on scheduled start time, <strong>not verified live play</strong>.</p>
+<p>Stage C merges the outputs into <code>data/sq3/team/full/team_analysis.csv</code>, with <strong>one row per contract</strong>, and checks that the frozen SQ1 rows remain unchanged. The pipeline includes an offline fixture-based pilot, resumable cached requests, duplicate and outcome checks, checks of stored Brier values, coverage reports, and an optional Stage D replication audit that re-requests the original SQ1 minute windows without overwriting the snapshot. These safeguards support recording quality, but they do not eliminate selection bias from missing trades or market availability. The report analyzes only the <code>sq1_side</code> contract for each event to avoid counting the two opposing contracts as independent event outcomes.</p>
+<p><strong>Source attribution:</strong> Shane Jason Viola, Group 5 acquisition script supplied by the project team; <a href="https://docs.kalshi.com/">Kalshi API documentation</a>. <strong>Before submission:</strong> link the actual shared repository or companion report, specify the date range of the underlying events, and cite the source of the ESPN start times and event-resolution records. This document does not claim the API was executed as part of rendering.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>input_path <span class="ot">&lt;-</span> <span class="st">"team_analysis.csv"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(input_path)) <span class="fu">stop</span>(<span class="st">"Place team_analysis.csv beside this .qmd file."</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(input_path, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>required <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sport"</span>, <span class="st">"ticker"</span>, <span class="st">"event_ticker"</span>, <span class="st">"outcome"</span>, <span class="st">"start_utc"</span>, <span class="st">"sq1_side"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">paste0</span>(<span class="st">"price_"</span>, window_suffixes),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>              <span class="fu">paste0</span>(<span class="st">"candle_utc_"</span>, window_suffixes))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>missing_cols <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(required, <span class="fu">names</span>(raw))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(missing_cols)) <span class="fu">stop</span>(<span class="st">"Missing columns: "</span>, <span class="fu">paste</span>(missing_cols, <span class="at">collapse =</span> <span class="st">", "</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nrow</span>(raw)) <span class="fu">stop</span>(<span class="st">"The input file contains no rows."</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># One original SQ1 contract per event: do not double-count opposing YES contracts.</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>raw <span class="ot">&lt;-</span> raw[<span class="fu">as.character</span>(raw<span class="sc">$</span>sq1_side) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"TRUE"</span>, <span class="st">"T"</span>, <span class="st">"1"</span>), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nrow</span>(raw)) <span class="fu">stop</span>(<span class="st">"No original SQ1-side contracts found."</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">anyDuplicated</span>(raw<span class="sc">$</span>event_ticker)) <span class="fu">stop</span>(<span class="st">"Multiple SQ1-side rows per event."</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>parse_utc <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Accept ISO timestamps with optional fractional seconds and trailing Z.</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">sub</span>(<span class="st">"Z$"</span>, <span class="st">""</span>, <span class="fu">as.character</span>(x))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.POSIXct</span>(x, <span class="at">format =</span> <span class="st">"%Y-%m-%dT%H:%M:%OS"</span>, <span class="at">tz =</span> <span class="st">"UTC"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>raw<span class="sc">$</span>outcome <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(<span class="fu">as.character</span>(raw<span class="sc">$</span>outcome)))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>raw<span class="sc">$</span>start_utc <span class="ot">&lt;-</span> <span class="fu">parse_utc</span>(raw<span class="sc">$</span>start_utc)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>long_all <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">seq_along</span>(window_suffixes), <span class="cf">function</span>(i) {</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  suffix <span class="ot">&lt;-</span> window_suffixes[i]</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">sport =</span> raw<span class="sc">$</span>sport, <span class="at">ticker =</span> raw<span class="sc">$</span>ticker, <span class="at">event_ticker =</span> raw<span class="sc">$</span>event_ticker,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">outcome =</span> raw<span class="sc">$</span>outcome, <span class="at">start_utc =</span> raw<span class="sc">$</span>start_utc,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">probability =</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(raw[[<span class="fu">paste0</span>(<span class="st">"price_"</span>, suffix)]])),</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">candle_utc =</span> <span class="fu">parse_utc</span>(raw[[<span class="fu">paste0</span>(<span class="st">"candle_utc_"</span>, suffix)]]),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">window =</span> window_labels[i], <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>long_all <span class="ot">&lt;-</span> long_all <span class="sc">|&gt;</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">window =</span> <span class="fu">factor</span>(window, <span class="at">levels =</span> window_labels, <span class="at">ordered =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>         <span class="at">hours_before =</span> <span class="fu">as.numeric</span>(<span class="fu">difftime</span>(start_utc, candle_utc, <span class="at">units =</span> <span class="st">"hours"</span>)),</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>         <span class="at">valid_outcome =</span> <span class="sc">!</span><span class="fu">is.na</span>(outcome) <span class="sc">&amp;</span> outcome <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>         <span class="at">valid_price =</span> <span class="fu">is.finite</span>(probability) <span class="sc">&amp;</span> probability <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> probability <span class="sc">&lt;=</span> <span class="dv">1</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>         <span class="at">valid_time =</span> <span class="sc">!</span><span class="fu">is.na</span>(start_utc) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(candle_utc),</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>         <span class="at">valid_record =</span> valid_outcome <span class="sc">&amp;</span> valid_price <span class="sc">&amp;</span> valid_time)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Market identifier is the matching unit. Duplicate IDs within a window are ambiguous.</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">anyDuplicated</span>(long_all[<span class="fu">c</span>(<span class="st">"sport"</span>, <span class="st">"ticker"</span>, <span class="st">"window"</span>)])) {</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"Duplicate sport/ticker/window keys. Resolve duplicates before inference."</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> long_all <span class="sc">|&gt;</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(valid_record) <span class="sc">|&gt;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">predicted_yes =</span> <span class="fu">as.integer</span>(probability <span class="sc">&gt;=</span> <span class="fl">0.5</span>),</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>         <span class="at">correct =</span> <span class="fu">as.integer</span>(predicted_yes <span class="sc">==</span> outcome),</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>         <span class="at">brier =</span> (probability <span class="sc">-</span> outcome)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nrow</span>(long)) <span class="fu">stop</span>(<span class="st">"No valid observations after quality filtering."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="data-quality-and-exploratory-analysis" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Data quality and exploratory analysis</h1>
+<p>Before comparing performance, the analysis checks recording quality (missing or invalid outcomes, prices outside [0,1], unparseable timestamps, duplicated market/window keys) and sampling quality (unequal representation by sport and observation window). Rows with invalid probabilities, outcomes, or timestamps are excluded, not imputed. The number excluded is shown below. The timing-window labels are assumed to reflect the original extraction rules; the computed time offsets provide an independent diagnostic. A during-event proxy is not necessarily a live price at a comparable game state across sports.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>quality <span class="ot">&lt;-</span> long_all <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">input_market_rows =</span> <span class="fu">nrow</span>(raw), <span class="at">window_rows =</span> <span class="fu">n</span>(),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">invalid_outcome =</span> <span class="fu">sum</span>(<span class="sc">!</span>valid_outcome),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">invalid_price =</span> <span class="fu">sum</span>(<span class="sc">!</span>valid_price),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">invalid_timestamp =</span> <span class="fu">sum</span>(<span class="sc">!</span>valid_time),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">excluded_any =</span> <span class="fu">sum</span>(<span class="sc">!</span>valid_record),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">retained =</span> <span class="fu">sum</span>(valid_record))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(quality, <span class="at">caption =</span> <span class="st">"Recording-quality audit. Error categories may overlap."</span>, <span class="at">digits =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Recording-quality audit. Error categories may overlap.</caption>
+<colgroup>
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">input_market_rows</th>
+<th style="text-align: right;">window_rows</th>
+<th style="text-align: right;">invalid_outcome</th>
+<th style="text-align: right;">invalid_price</th>
+<th style="text-align: right;">invalid_timestamp</th>
+<th style="text-align: right;">excluded_any</th>
+<th style="text-align: right;">retained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">11235</td>
+<td style="text-align: right;">44940</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15039</td>
+<td style="text-align: right;">15039</td>
+<td style="text-align: right;">15039</td>
+<td style="text-align: right;">29901</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>coverage <span class="ot">&lt;-</span> long_all <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sport, window) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">available =</span> <span class="fu">sum</span>(valid_record), <span class="at">total =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">pct_available =</span> <span class="dv">100</span> <span class="sc">*</span> available <span class="sc">/</span> total, <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(coverage, <span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sport"</span>, <span class="st">"Window"</span>, <span class="st">"Valid"</span>, <span class="st">"Candidate"</span>, <span class="st">"Valid (%)"</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Sampling coverage by sport and window"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Sampling coverage by sport and window</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sport</th>
+<th style="text-align: left;">Window</th>
+<th style="text-align: right;">Valid</th>
+<th style="text-align: right;">Candidate</th>
+<th style="text-align: right;">Valid (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">26.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">1775</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">98.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">539</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">99.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">8250</td>
+<td style="text-align: right;">2.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">3053</td>
+<td style="text-align: right;">8250</td>
+<td style="text-align: right;">37.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">8137</td>
+<td style="text-align: right;">8250</td>
+<td style="text-align: right;">98.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">8075</td>
+<td style="text-align: right;">8250</td>
+<td style="text-align: right;">97.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">544</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">85.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">94.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(long, <span class="fu">aes</span>(<span class="at">x =</span> window, <span class="at">y =</span> hours_before)) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#B9D8ED"</span>, <span class="at">outlier.alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#A23A45"</span>) <span class="sc">+</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Nominal window"</span>, <span class="at">y =</span> <span class="st">"Hours before event start"</span>) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-timing-audit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots of hours before event start for each nominal observation window, highlighting timing variability and potential misclassification.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timing-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-timing-audit-1.png" class="img-fluid figure-img" alt="Boxplots of hours before event start for each nominal observation window, highlighting timing variability and potential misclassification." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timing-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Observed hours relative to event start, by nominal sampling window.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation guide.</strong> Negative hours indicate a candle after the scheduled start. Such values are expected for a true during-event proxy but warrant investigation in pregame windows. Compare the sport-by-window coverage table before interpreting trends: if only a selected subset has live observations, unpaired trend lines may reflect changing composition rather than improved forecasts. The boxplots diagnose timestamps, not whether each candle met the extraction policy exactly.</p>
+</section>
+<section id="analysis-strategy" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Analysis strategy</h1>
+<p>Two complementary metrics are reported. Classification accuracy is the fraction of outcomes correctly classified at a probability threshold of 0.5; ties are classified YES. The mean Brier score is the average squared difference between predicted YES probability and observed binary outcome, ranging from 0 (perfect) to 1 (worst). Lower Brier is better. These metrics answer different questions: accuracy rewards crossing a decision boundary, whereas Brier penalizes overconfidence even when the selected side is correct.</p>
+<p>For each sport and window, the descriptive analysis uses all valid observations. For matched comparisons, the sample is restricted to market tickers with valid observations in all four windows. This restriction makes the time comparisons more interpretable but can create selection bias if complete markets differ from incomplete ones. Cochran’s Q tests the null of equal classification success probabilities across four repeated observations of each market; its chi-square approximation can be unreliable in very small or degenerate samples. Separately, a market-level nonparametric bootstrap estimates a 95% percentile interval for the change in mean Brier score between the first and last window. Resampling matched markets preserves within-market pairing. These are exploratory intervals and tests, not proof of a causal timing effect. Multiple sports are examined, so isolated small p-values should be interpreted cautiously.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>summary_stats <span class="ot">&lt;-</span> long <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sport, window) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">accuracy =</span> <span class="fu">mean</span>(correct), <span class="at">brier =</span> <span class="fu">mean</span>(brier),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(summary_stats <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>               <span class="fu">mutate</span>(<span class="at">accuracy =</span> <span class="dv">100</span> <span class="sc">*</span> accuracy),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sport"</span>, <span class="st">"Window"</span>, <span class="st">"N"</span>, <span class="st">"Accuracy (%)"</span>, <span class="st">"Mean Brier"</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Observed forecast performance by sport and window"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Observed forecast performance by sport and window</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sport</th>
+<th style="text-align: left;">Window</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Accuracy (%)</th>
+<th style="text-align: right;">Mean Brier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">63.4</td>
+<td style="text-align: right;">0.222</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">1775</td>
+<td style="text-align: right;">67.4</td>
+<td style="text-align: right;">0.207</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">67.2</td>
+<td style="text-align: right;">0.203</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">1811</td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">0.075</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">539</td>
+<td style="text-align: right;">62.3</td>
+<td style="text-align: right;">0.223</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">62.5</td>
+<td style="text-align: right;">0.222</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">62.8</td>
+<td style="text-align: right;">0.222</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">0.084</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: right;">0.175</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">3053</td>
+<td style="text-align: right;">71.1</td>
+<td style="text-align: right;">0.192</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">8137</td>
+<td style="text-align: right;">68.8</td>
+<td style="text-align: right;">0.200</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">8075</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">0.080</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">168–72h</td>
+<td style="text-align: right;">544</td>
+<td style="text-align: right;">68.9</td>
+<td style="text-align: right;">0.207</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">72–24h</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">68.7</td>
+<td style="text-align: right;">0.207</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">24–0h</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">68.7</td>
+<td style="text-align: right;">0.208</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: left;">During-event proxy</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">70.5</td>
+<td style="text-align: right;">0.201</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(summary_stats, <span class="st">"timing_summary.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="results-and-visualization" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Results and visualization</h1>
+<p>The figures below show the two metrics separately to avoid confusing the direction of improvement. Their vertical scales run from 0 to 1, so apparent changes are not exaggerated by a truncated axis. A sport’s line is omitted where a window has no valid observations. The plotted summaries are <strong>unpaired</strong>; the matched-sample results that follow provide a stricter comparison.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(summary_stats, <span class="fu">aes</span>(window, accuracy, <span class="at">color =</span> sport, <span class="at">group =</span> sport)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(<span class="dv">100</span><span class="sc">*</span>x, <span class="st">"%"</span>)) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Observation window"</span>, <span class="at">y =</span> <span class="st">"Classification accuracy"</span>, <span class="at">color =</span> <span class="st">"Sport"</span>) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-accuracy" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart of observed classification accuracy across four windows, with one colored line per sport.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-accuracy-1.png" class="img-fluid figure-img" alt="Line chart of observed classification accuracy across four windows, with one colored line per sport." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Classification accuracy by sport and observation window. Higher is better.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(summary_stats, <span class="fu">aes</span>(window, brier, <span class="at">color =</span> sport, <span class="at">group =</span> sport)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Observation window"</span>, <span class="at">y =</span> <span class="st">"Mean Brier score"</span>, <span class="at">color =</span> <span class="st">"Sport"</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-brier" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Line chart of observed mean Brier score across four windows, with one colored line per sport.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-brier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-brier-1.png" class="img-fluid figure-img" alt="Line chart of observed mean Brier score across four windows, with one colored line per sport." width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-brier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Mean Brier score by sport and observation window. Lower is better.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<section id="matched-market-inference" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="matched-market-inference"><span class="header-section-number">5.1</span> Matched-market inference</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show reproducible R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cochran_q <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">ncol</span>(m)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">nrow</span>(m) <span class="sc">||</span> k <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="fu">return</span>(<span class="fu">c</span>(<span class="at">Q =</span> <span class="cn">NA_real_</span>, <span class="at">p =</span> <span class="cn">NA_real_</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(m); col_totals <span class="ot">&lt;-</span> <span class="fu">colSums</span>(m)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  denominator <span class="ot">&lt;-</span> k <span class="sc">*</span> <span class="fu">sum</span>(r) <span class="sc">-</span> <span class="fu">sum</span>(r<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (denominator <span class="sc">&lt;=</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="fu">c</span>(<span class="at">Q =</span> <span class="cn">NA_real_</span>, <span class="at">p =</span> <span class="cn">NA_real_</span>))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  q <span class="ot">&lt;-</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (k <span class="sc">*</span> <span class="fu">sum</span>(col_totals<span class="sc">^</span><span class="dv">2</span>) <span class="sc">-</span> <span class="fu">sum</span>(col_totals)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> denominator</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Q =</span> q, <span class="at">p =</span> <span class="fu">pchisq</span>(q, <span class="at">df =</span> k <span class="sc">-</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>matched <span class="ot">&lt;-</span> long <span class="sc">|&gt;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sport, ticker, window, correct, brier) <span class="sc">|&gt;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> window, <span class="at">values_from =</span> <span class="fu">c</span>(correct, brier),</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>              <span class="at">names_sep =</span> <span class="st">"__"</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>correct_cols <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"correct__"</span>, window_labels)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>brier_cols <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"brier__"</span>, window_labels)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Explicitly add absent windows to allow honest zero-complete-sample reporting.</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">c</span>(correct_cols, brier_cols)) {</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>nm <span class="sc">%in%</span> <span class="fu">names</span>(matched)) matched[[nm]] <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>matched <span class="ot">&lt;-</span> matched[<span class="fu">complete.cases</span>(matched[, <span class="fu">c</span>(correct_cols, brier_cols)]), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>bootstrap_delta <span class="ot">&lt;-</span> <span class="cf">function</span>(early, late, <span class="at">B =</span> <span class="dv">2000</span>L) {</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> late <span class="sc">-</span> early</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(d)) <span class="fu">return</span>(<span class="fu">c</span>(<span class="at">delta =</span> <span class="cn">NA_real_</span>, <span class="at">low =</span> <span class="cn">NA_real_</span>, <span class="at">high =</span> <span class="cn">NA_real_</span>))</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  estimates <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, <span class="fu">mean</span>(<span class="fu">sample</span>(d, <span class="fu">length</span>(d), <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">delta =</span> <span class="fu">mean</span>(d), <span class="at">low =</span> <span class="fu">unname</span>(<span class="fu">quantile</span>(estimates, .<span class="dv">025</span>)),</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="fu">unname</span>(<span class="fu">quantile</span>(estimates, .<span class="dv">975</span>)))</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>matched_results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">as.character</span>(long<span class="sc">$</span>sport))), <span class="cf">function</span>(sp) {</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  dat <span class="ot">&lt;-</span> matched[matched<span class="sc">$</span>sport <span class="sc">==</span> sp, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(dat[, correct_cols, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">storage.mode</span>(m) <span class="ot">&lt;-</span> <span class="st">"numeric"</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  q <span class="ot">&lt;-</span> <span class="fu">cochran_q</span>(m)</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  ci <span class="ot">&lt;-</span> <span class="fu">bootstrap_delta</span>(dat[[brier_cols[<span class="dv">1</span>]]], dat[[brier_cols[<span class="dv">4</span>]]])</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">sport =</span> sp, <span class="at">n_matched =</span> <span class="fu">nrow</span>(dat),</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>             <span class="at">Q =</span> <span class="fu">unname</span>(q[<span class="st">"Q"</span>]), <span class="at">p_value =</span> <span class="fu">unname</span>(q[<span class="st">"p"</span>]),</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>             <span class="at">brier_change =</span> <span class="fu">unname</span>(ci[<span class="st">"delta"</span>]),</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>             <span class="at">ci_low =</span> <span class="fu">unname</span>(ci[<span class="st">"low"</span>]), <span class="at">ci_high =</span> <span class="fu">unname</span>(ci[<span class="st">"high"</span>]))</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(matched_results, <span class="st">"timing_paired_tests.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(matched_results, <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sport"</span>, <span class="st">"Matched N"</span>, <span class="st">"Cochran Q"</span>, <span class="st">"p-value"</span>, <span class="st">"Brier change"</span>, <span class="st">"95% CI low"</span>, <span class="st">"95% CI high"</span>),</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Within-market comparison: during-event proxy minus 168–72h Brier score"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Within-market comparison: during-event proxy minus 168–72h Brier score</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 18%">
+<col style="width: 15%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sport</th>
+<th style="text-align: right;">Matched N</th>
+<th style="text-align: right;">Cochran Q</th>
+<th style="text-align: right;">p-value</th>
+<th style="text-align: right;">Brier change</th>
+<th style="text-align: right;">95% CI low</th>
+<th style="text-align: right;">95% CI high</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NBA</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">154.449</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.123</td>
+<td style="text-align: right;">-0.141</td>
+<td style="text-align: right;">-0.105</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NFL</td>
+<td style="text-align: right;">539</td>
+<td style="text-align: right;">256.462</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.139</td>
+<td style="text-align: right;">-0.156</td>
+<td style="text-align: right;">-0.121</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tennis</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">70.691</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">-0.117</td>
+<td style="text-align: right;">-0.141</td>
+<td style="text-align: right;">-0.093</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UFC</td>
+<td style="text-align: right;">544</td>
+<td style="text-align: right;">13.782</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">-0.009</td>
+<td style="text-align: right;">-0.016</td>
+<td style="text-align: right;">-0.003</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Negative Brier changes favor the during-event proxy; positive changes favor the early window. The confidence intervals quantify sampling uncertainty under a market-level resampling assumption. A confidence interval excluding zero is suggestive, but not automatically evidence of a universal pattern across leagues, seasons, or different market-selection policies. The p-value refers to classification correctness across <em>all four</em> windows, not specifically the first-to-last Brier contrast.</p>
+</section>
+</section>
+<section id="discussion-answer-to-the-sq-and-implications-for-the-oq" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Discussion: answer to the SQ and implications for the OQ</h1>
+<p>The main result should be read in three layers. First, inspect the direction and magnitude of the Brier and accuracy trends in <a href="#fig-accuracy" class="quarto-xref">Figure&nbsp;2</a> and <a href="#fig-brier" class="quarto-xref">Figure&nbsp;3</a>. Second, check whether the matched-market Brier change is similar to the unpaired trend and whether its bootstrap interval includes zero. Third, return to the coverage and timestamp diagnostics: the most dramatic improvement is not necessarily the most credible if it coincides with sparse during-event coverage or mismatched candle timing. In particular, a live proxy benefits from information revealed after play begins; it should not be presented as a fair pregame forecasting advantage.</p>
+<p>The SQ contributes to the OQ by showing whether the informativeness of market prices is stable or time-dependent within the observed sample. Even a strong improvement in late prices would not establish market efficiency or calibration in a broader sense. Accuracy and mean Brier do not by themselves test whether events priced at 70% occur approximately 70% of the time. A calibration analysis by probability bins, with uncertainty intervals and adequate bin sizes, would address that distinct part of the OQ. Likewise, differences among sports may reflect market liquidity, scheduling, event duration, or the composition of available markets, not inherent predictability of one sport.</p>
+<p><strong>Final editorial step before submission:</strong> replace this methodological discussion with two or three concrete, data-supported sentences naming the sports with the largest and smallest changes, reporting their actual Brier differences and matched sample sizes, and explaining any disagreement between accuracy and Brier. Do not claim NBA, NFL, tennis, or UFC trends until the rendered tables support them. This instruction is deliberately explicit because the CSV was not supplied with the template.</p>
+</section>
+<section id="limitations-and-next-steps" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Limitations and next steps</h1>
+<p>The principal limitations are the convenience sample of resolved markets, possible related contracts across events, differences in market liquidity and quote staleness, and the fact that a during-event proxy is not the same forecasting task as a pregame quote. Restricting to the SQ1 side prevents double-counting the two opposing contracts, but related events or overlapping markets may still be dependent. A future bootstrap could cluster on an appropriate competition or event grouping. The input also does not establish whether missing candles are random, whether selected quotes are executable, or whether fees and spreads affect a trading interpretation. These results assess forecasts, not realized trading profitability.</p>
+<p>A stronger extension would (1) retrieve the underlying candles and resolutions directly from the documented provider API, (2) compare recorded outcomes against an independent resolution source, (3) construct calibration curves and log-loss comparisons, (4) use cluster-aware resampling by event, and (5) standardize during-event observations to a common fraction of elapsed event time. These improvements would strengthen both the data-quality argument and the interpretation of differences across sports.</p>
+</section>
+<section id="reproducibility-and-attribution" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Reproducibility and attribution</h1>
+<p>All statistics and figures are computed from the CSV at render time using R, <code>dplyr</code>, <code>tidyr</code>, <code>ggplot2</code>, and <code>knitr</code>. The script stops with an informative error when required columns are missing, a file is absent, or market/window keys are duplicated. It writes <code>timing_summary.csv</code> and <code>timing_paired_tests.csv</code> alongside the report. The random seed is fixed for bootstrap reproducibility.</p>
+<details>
+<summary>
+R session information
+</summary>
+<pre>R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] tidyr_1.3.2   dplyr_1.2.1   ggplot2_4.0.3
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.7.3        cli_3.6.6          knitr_1.52         rlang_1.3.0       
+ [5] xfun_0.61          otel_0.2.0         purrr_1.2.2        generics_0.1.4    
+ [9] S7_0.2.2           jsonlite_2.0.0     labeling_0.4.3     glue_1.8.1        
+[13] htmltools_0.5.9    scales_1.4.0       rmarkdown_2.32     grid_4.6.2        
+[17] tibble_3.3.1       evaluate_1.0.5     fastmap_1.2.0      yaml_2.3.12       
+[21] lifecycle_1.0.5    compiler_4.6.2     RColorBrewer_1.1-3 pkgconfig_2.0.3   
+[25] htmlwidgets_1.6.4  rstudioapi_0.19.0  farver_2.1.2       digest_0.6.39     
+[29] R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1      magrittr_2.0.5    
+[33] withr_3.0.3        tools_4.6.2        gtable_0.3.6      
+</pre>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/github\.com\/kjonass9\/STA9750-2026-FALL\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
