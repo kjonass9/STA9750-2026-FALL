@@ -1,0 +1,292 @@
+---
+title: "When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy?"
+subtitle: "Accuracy, calibration, and observation timing across sports"
+author: "Individual research report"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show reproducible R code"
+    fig-responsive: true
+    df-print: paged
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: false
+---
+
+::: {.callout-note title="Scope and reproducibility"}
+This report reads `team_analysis.csv` from the same folder as this `.qmd` file. Its input was assembled by the Group 5 acquisition pipeline authored by Shane Jason Viola, which retrieves Kalshi candlesticks and joins them to the frozen SQ1 event inventory. The report itself uses the exported CSV rather than re-querying the API. 
+:::
+
+# Research questions and motivation
+
+**Overarching question (OQ).** When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy? 
+
+**Specific question (SQ).** How does timing of the prediction affect accuracy? For the events represented in this dataset, how do binary classification accuracy and the Brier score change between four observation windows: 168–72 hours before the event, 72–24 hours before, the final 24 hours, and a during-event proxy?
+
+These questions are related but not identical. The OQ concerns whether prices are useful probabilistic forecasts. My SQ isolates one dimension of that usefulness: *when* a quoted price is observed. A 0.5-threshold classification rule is intuitive, but discards information about forecast confidence. The Brier score preserves that information and is therefore the primary probabilistic metric. This is a descriptive, within-sample analysis rather than a causal estimate of what time itself does to forecasting quality. Prices may become more accurate as information arrives, but changes in sample composition, market liquidity, and event timing can also produce apparent differences.
+
+# Data acquisition, provenance, and unit of analysis
+
+The input is a preassembled event-by-market CSV produced from the Kalshi API and team inventory. Each row is expected to identify a sport, market ticker, event ticker, resolved binary outcome, event start timestamp, and price and candle timestamp for each observation window. The `price_*` fields are treated as probabilities on the unit interval, not as dollar prices requiring conversion. The event/market definition matters: a YES contract must refer to the same proposition as the recorded outcome. A price of 0.8 paired with an outcome of 1 incurs a Brier loss of 0.04; paired with 0 it incurs 0.64.
+
+## Acquisition pipeline and attribution
+
+The shared data acquisition script is titled **STA 9750 | Group 5 “Beat the Odds” | Team price acquisition for SQ1, SQ3, SQ4**, authored by **Shane Jason Viola**. It runs through `START_HERE.R` from `SQ_Team_Project.Rproj`. The API base URL is `https://external-api.kalshi.com/trade-api/v2`; the candlestick routes are `/series/{series}/markets/{ticker}/candlesticks` and `/historical/markets/{ticker}/candlesticks`. Requests use `httr2` with a research user agent, a 45-second timeout, retries, and cached raw JSON responses. The pipeline tries both live and historical routes because settled markets move between tiers. The API accepts 1-, 60-, and 1440-minute candles with at most 5,000 periods per request; long hourly histories are split into smaller requests.
+
+The frozen **December 10, 2026** SQ1 snapshot contains **11,235 verified events**, of which **10,424 were scored** at the original one-minute observation. SQ1 uses the last valid one-minute traded close ending **60–120 minutes before** the ESPN reference start, including the boundaries. SQ4 obtains the *other contract's own observed price* rather than imputing `1-p`. SQ3 downloads hourly candles for **both contracts** from market open to market close. For each window, it selects the last valid traded close: **168–72h**, **72–24h**, **final 24h**, and a **during-event proxy**. The latter is limited to hours after the ESPN reference start: **NBA 4**, **NFL 5**, **UFC 1**, **Tennis 6**. This proxy is based on scheduled start time, **not verified live play**.
+
+Stage C merges the outputs into `data/sq3/team/full/team_analysis.csv`, with **one row per contract**, and checks that the frozen SQ1 rows remain unchanged. The pipeline includes an offline fixture-based pilot, resumable cached requests, duplicate and outcome checks, checks of stored Brier values, coverage reports, and an optional Stage D replication audit that re-requests the original SQ1 minute windows without overwriting the snapshot. These safeguards support recording quality, but they do not eliminate selection bias from missing trades or market availability. The report analyzes only the `sq1_side` contract for each event to avoid counting the two opposing contracts as independent event outcomes.
+
+**Source attribution:** Shane Jason Viola, Group 5 acquisition script supplied by the project team; [Kalshi API documentation](https://docs.kalshi.com/). **Before submission:** link the actual shared repository or companion report, specify the date range of the underlying events, and cite the source of the ESPN start times and event-resolution records. This document does not claim the API was executed as part of rendering.
+
+```{r}
+#| label: setup
+#| include: false
+required_packages <- c("ggplot2", "dplyr", "tidyr", "knitr")
+missing_packages <- required_packages[!vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_packages)) {
+  stop("Install required packages before rendering: install.packages(c(",
+       paste(sprintf('"%s"', missing_packages), collapse = ", "), "))")
+}
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+set.seed(2026)
+window_suffixes <- c("168_72h", "72_24h", "final_24h", "during_proxy")
+window_labels <- c("168–72h", "72–24h", "24–0h", "During-event proxy")
+window_lookup <- setNames(window_labels, window_suffixes)
+```
+
+```{r}
+#| label: load-and-validate
+#| echo: true
+input_path <- "team_analysis.csv"
+if (!file.exists(input_path)) stop("Place team_analysis.csv beside this .qmd file.")
+raw <- read.csv(input_path, stringsAsFactors = FALSE, check.names = FALSE)
+required <- c("sport", "ticker", "event_ticker", "outcome", "start_utc", "sq1_side",
+              paste0("price_", window_suffixes),
+              paste0("candle_utc_", window_suffixes))
+missing_cols <- setdiff(required, names(raw))
+if (length(missing_cols)) stop("Missing columns: ", paste(missing_cols, collapse = ", "))
+if (!nrow(raw)) stop("The input file contains no rows.")
+# One original SQ1 contract per event: do not double-count opposing YES contracts.
+raw <- raw[as.character(raw$sq1_side) %in% c("TRUE", "T", "1"), , drop = FALSE]
+if (!nrow(raw)) stop("No original SQ1-side contracts found.")
+if (anyDuplicated(raw$event_ticker)) stop("Multiple SQ1-side rows per event.")
+
+parse_utc <- function(x) {
+  # Accept ISO timestamps with optional fractional seconds and trailing Z.
+  x <- sub("Z$", "", as.character(x))
+  as.POSIXct(x, format = "%Y-%m-%dT%H:%M:%OS", tz = "UTC")
+}
+raw$outcome <- suppressWarnings(as.numeric(as.character(raw$outcome)))
+raw$start_utc <- parse_utc(raw$start_utc)
+
+long_all <- dplyr::bind_rows(lapply(seq_along(window_suffixes), function(i) {
+  suffix <- window_suffixes[i]
+  data.frame(
+    sport = raw$sport, ticker = raw$ticker, event_ticker = raw$event_ticker,
+    outcome = raw$outcome, start_utc = raw$start_utc,
+    probability = suppressWarnings(as.numeric(raw[[paste0("price_", suffix)]])),
+    candle_utc = parse_utc(raw[[paste0("candle_utc_", suffix)]]),
+    window = window_labels[i], stringsAsFactors = FALSE
+  )
+}))
+long_all <- long_all |>
+  mutate(window = factor(window, levels = window_labels, ordered = TRUE),
+         hours_before = as.numeric(difftime(start_utc, candle_utc, units = "hours")),
+         valid_outcome = !is.na(outcome) & outcome %in% c(0, 1),
+         valid_price = is.finite(probability) & probability >= 0 & probability <= 1,
+         valid_time = !is.na(start_utc) & !is.na(candle_utc),
+         valid_record = valid_outcome & valid_price & valid_time)
+
+# Market identifier is the matching unit. Duplicate IDs within a window are ambiguous.
+if (anyDuplicated(long_all[c("sport", "ticker", "window")])) {
+  stop("Duplicate sport/ticker/window keys. Resolve duplicates before inference.")
+}
+long <- long_all |>
+  filter(valid_record) |>
+  mutate(predicted_yes = as.integer(probability >= 0.5),
+         correct = as.integer(predicted_yes == outcome),
+         brier = (probability - outcome)^2)
+if (!nrow(long)) stop("No valid observations after quality filtering.")
+```
+
+# Data quality and exploratory analysis
+
+Before comparing performance, the analysis checks recording quality (missing or invalid outcomes, prices outside [0,1], unparseable timestamps, duplicated market/window keys) and sampling quality (unequal representation by sport and observation window). Rows with invalid probabilities, outcomes, or timestamps are excluded, not imputed. The number excluded is shown below. The timing-window labels are assumed to reflect the original extraction rules; the computed time offsets provide an independent diagnostic. A during-event proxy is not necessarily a live price at a comparable game state across sports.
+
+```{r}
+#| label: tab-quality
+quality <- long_all |>
+  summarise(input_market_rows = nrow(raw), window_rows = n(),
+            invalid_outcome = sum(!valid_outcome),
+            invalid_price = sum(!valid_price),
+            invalid_timestamp = sum(!valid_time),
+            excluded_any = sum(!valid_record),
+            retained = sum(valid_record))
+knitr::kable(quality, caption = "Recording-quality audit. Error categories may overlap.", digits = 0)
+```
+
+```{r}
+#| label: tab-coverage
+coverage <- long_all |>
+  group_by(sport, window) |>
+  summarise(available = sum(valid_record), total = n(),
+            pct_available = 100 * available / total, .groups = "drop")
+knitr::kable(coverage, digits = 1,
+             col.names = c("Sport", "Window", "Valid", "Candidate", "Valid (%)"),
+             caption = "Sampling coverage by sport and window")
+```
+
+```{r}
+#| label: fig-timing-audit
+#| fig-cap: "Observed hours relative to event start, by nominal sampling window."
+#| fig-alt: "Boxplots of hours before event start for each nominal observation window, highlighting timing variability and potential misclassification."
+#| fig-width: 9
+#| fig-height: 4.5
+ggplot(long, aes(x = window, y = hours_before)) +
+  geom_boxplot(fill = "#B9D8ED", outlier.alpha = 0.3) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "#A23A45") +
+  labs(x = "Nominal window", y = "Hours before event start") +
+  theme_minimal(base_size = 12)
+```
+
+**Interpretation guide.** Negative hours indicate a candle after the scheduled start. Such values are expected for a true during-event proxy but warrant investigation in pregame windows. Compare the sport-by-window coverage table before interpreting trends: if only a selected subset has live observations, unpaired trend lines may reflect changing composition rather than improved forecasts. The boxplots diagnose timestamps, not whether each candle met the extraction policy exactly.
+
+# Analysis strategy
+
+Two complementary metrics are reported. Classification accuracy is the fraction of outcomes correctly classified at a probability threshold of 0.5; ties are classified YES. The mean Brier score is the average squared difference between predicted YES probability and observed binary outcome, ranging from 0 (perfect) to 1 (worst). Lower Brier is better. These metrics answer different questions: accuracy rewards crossing a decision boundary, whereas Brier penalizes overconfidence even when the selected side is correct.
+
+For each sport and window, the descriptive analysis uses all valid observations. For matched comparisons, the sample is restricted to market tickers with valid observations in all four windows. This restriction makes the time comparisons more interpretable but can create selection bias if complete markets differ from incomplete ones. Cochran's Q tests the null of equal classification success probabilities across four repeated observations of each market; its chi-square approximation can be unreliable in very small or degenerate samples. Separately, a market-level nonparametric bootstrap estimates a 95% percentile interval for the change in mean Brier score between the first and last window. Resampling matched markets preserves within-market pairing. These are exploratory intervals and tests, not proof of a causal timing effect. Multiple sports are examined, so isolated small p-values should be interpreted cautiously.
+
+```{r}
+#| label: calculate-summary
+summary_stats <- long |>
+  group_by(sport, window) |>
+  summarise(n = n(), accuracy = mean(correct), brier = mean(brier),
+            .groups = "drop")
+knitr::kable(summary_stats |>
+               mutate(accuracy = 100 * accuracy),
+             digits = c(0, 0, 0, 1, 3),
+             col.names = c("Sport", "Window", "N", "Accuracy (%)", "Mean Brier"),
+             caption = "Observed forecast performance by sport and window")
+write.csv(summary_stats, "timing_summary.csv", row.names = FALSE)
+```
+
+# Results and visualization
+
+The figures below show the two metrics separately to avoid confusing the direction of improvement. Their vertical scales run from 0 to 1, so apparent changes are not exaggerated by a truncated axis. A sport's line is omitted where a window has no valid observations. The plotted summaries are **unpaired**; the matched-sample results that follow provide a stricter comparison.
+
+```{r}
+#| label: fig-accuracy
+#| fig-cap: "Classification accuracy by sport and observation window. Higher is better."
+#| fig-alt: "Line chart of observed classification accuracy across four windows, with one colored line per sport."
+#| fig-width: 9
+#| fig-height: 5
+ggplot(summary_stats, aes(window, accuracy, color = sport, group = sport)) +
+  geom_line(linewidth = 1) + geom_point(size = 2.5) +
+  scale_y_continuous(limits = c(0, 1), labels = function(x) paste0(100*x, "%")) +
+  labs(x = "Observation window", y = "Classification accuracy", color = "Sport") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: fig-brier
+#| fig-cap: "Mean Brier score by sport and observation window. Lower is better."
+#| fig-alt: "Line chart of observed mean Brier score across four windows, with one colored line per sport."
+#| fig-width: 9
+#| fig-height: 5
+ggplot(summary_stats, aes(window, brier, color = sport, group = sport)) +
+  geom_line(linewidth = 1) + geom_point(size = 2.5) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "Observation window", y = "Mean Brier score", color = "Sport") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+```
+
+## Matched-market inference
+
+```{r}
+#| label: matched-inference
+cochran_q <- function(m) {
+  k <- ncol(m)
+  if (!nrow(m) || k < 2) return(c(Q = NA_real_, p = NA_real_))
+  r <- rowSums(m); col_totals <- colSums(m)
+  denominator <- k * sum(r) - sum(r^2)
+  if (denominator <= 0) return(c(Q = NA_real_, p = NA_real_))
+  q <- (k - 1) * (k * sum(col_totals^2) - sum(col_totals)^2) / denominator
+  c(Q = q, p = pchisq(q, df = k - 1, lower.tail = FALSE))
+}
+
+matched <- long |>
+  select(sport, ticker, window, correct, brier) |>
+  pivot_wider(names_from = window, values_from = c(correct, brier),
+              names_sep = "__")
+correct_cols <- paste0("correct__", window_labels)
+brier_cols <- paste0("brier__", window_labels)
+# Explicitly add absent windows to allow honest zero-complete-sample reporting.
+for (nm in c(correct_cols, brier_cols)) {
+  if (!nm %in% names(matched)) matched[[nm]] <- NA_real_
+}
+matched <- matched[complete.cases(matched[, c(correct_cols, brier_cols)]), , drop = FALSE]
+
+bootstrap_delta <- function(early, late, B = 2000L) {
+  d <- late - early
+  if (!length(d)) return(c(delta = NA_real_, low = NA_real_, high = NA_real_))
+  estimates <- replicate(B, mean(sample(d, length(d), replace = TRUE)))
+  c(delta = mean(d), low = unname(quantile(estimates, .025)),
+    high = unname(quantile(estimates, .975)))
+}
+
+matched_results <- bind_rows(lapply(sort(unique(as.character(long$sport))), function(sp) {
+  dat <- matched[matched$sport == sp, , drop = FALSE]
+  m <- as.matrix(dat[, correct_cols, drop = FALSE])
+  storage.mode(m) <- "numeric"
+  q <- cochran_q(m)
+  ci <- bootstrap_delta(dat[[brier_cols[1]]], dat[[brier_cols[4]]])
+  data.frame(sport = sp, n_matched = nrow(dat),
+             Q = unname(q["Q"]), p_value = unname(q["p"]),
+             brier_change = unname(ci["delta"]),
+             ci_low = unname(ci["low"]), ci_high = unname(ci["high"]))
+}))
+write.csv(matched_results, "timing_paired_tests.csv", row.names = FALSE)
+knitr::kable(matched_results, digits = 3,
+  col.names = c("Sport", "Matched N", "Cochran Q", "p-value", "Brier change", "95% CI low", "95% CI high"),
+  caption = "Within-market comparison: during-event proxy minus 168–72h Brier score")
+```
+
+Negative Brier changes favor the during-event proxy; positive changes favor the early window. The confidence intervals quantify sampling uncertainty under a market-level resampling assumption. A confidence interval excluding zero is suggestive, but not automatically evidence of a universal pattern across leagues, seasons, or different market-selection policies. The p-value refers to classification correctness across *all four* windows, not specifically the first-to-last Brier contrast.
+
+# Discussion: answer to the SQ and implications for the OQ
+
+The main result should be read in three layers. First, inspect the direction and magnitude of the Brier and accuracy trends in @fig-accuracy and @fig-brier. Second, check whether the matched-market Brier change is similar to the unpaired trend and whether its bootstrap interval includes zero. Third, return to the coverage and timestamp diagnostics: the most dramatic improvement is not necessarily the most credible if it coincides with sparse during-event coverage or mismatched candle timing. In particular, a live proxy benefits from information revealed after play begins; it should not be presented as a fair pregame forecasting advantage.
+
+The SQ contributes to the OQ by showing whether the informativeness of market prices is stable or time-dependent within the observed sample. Even a strong improvement in late prices would not establish market efficiency or calibration in a broader sense. Accuracy and mean Brier do not by themselves test whether events priced at 70% occur approximately 70% of the time. A calibration analysis by probability bins, with uncertainty intervals and adequate bin sizes, would address that distinct part of the OQ. Likewise, differences among sports may reflect market liquidity, scheduling, event duration, or the composition of available markets, not inherent predictability of one sport.
+
+**Final editorial step before submission:** replace this methodological discussion with two or three concrete, data-supported sentences naming the sports with the largest and smallest changes, reporting their actual Brier differences and matched sample sizes, and explaining any disagreement between accuracy and Brier. Do not claim NBA, NFL, tennis, or UFC trends until the rendered tables support them. This instruction is deliberately explicit because the CSV was not supplied with the template.
+
+# Limitations and next steps
+
+The principal limitations are the convenience sample of resolved markets, possible related contracts across events, differences in market liquidity and quote staleness, and the fact that a during-event proxy is not the same forecasting task as a pregame quote. Restricting to the SQ1 side prevents double-counting the two opposing contracts, but related events or overlapping markets may still be dependent. A future bootstrap could cluster on an appropriate competition or event grouping. The input also does not establish whether missing candles are random, whether selected quotes are executable, or whether fees and spreads affect a trading interpretation. These results assess forecasts, not realized trading profitability.
+
+A stronger extension would (1) retrieve the underlying candles and resolutions directly from the documented provider API, (2) compare recorded outcomes against an independent resolution source, (3) construct calibration curves and log-loss comparisons, (4) use cluster-aware resampling by event, and (5) standardize during-event observations to a common fraction of elapsed event time. These improvements would strengthen both the data-quality argument and the interpretation of differences across sports.
+
+# Reproducibility and attribution
+
+All statistics and figures are computed from the CSV at render time using R, `dplyr`, `tidyr`, `ggplot2`, and `knitr`. The script stops with an informative error when required columns are missing, a file is absent, or market/window keys are duplicated. It writes `timing_summary.csv` and `timing_paired_tests.csv` alongside the report. The random seed is fixed for bootstrap reproducibility.
+
+```{r}
+#| label: session-info
+#| echo: false
+#| results: asis
+cat("<details><summary>R session information</summary><pre>\n")
+cat(paste(capture.output(sessionInfo()), collapse = "\n"))
+cat("\n</pre></details>\n")
+```
