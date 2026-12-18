@@ -1,5 +1,5 @@
 ---
-title: "When are sports prediction markets most reliable, and what game and market conditions explain differences in their accuracy?"
+title: "When is timing in sports prediction market betting most reliable?"
 subtitle: "Accuracy, calibration, and observation timing across sports"
 author: "Kimberly Jonas"
 format:
